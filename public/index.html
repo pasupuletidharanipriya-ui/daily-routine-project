@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#232f3e">
+  <title>Daily Routine Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Daily Routine Tracker home">
+      <span class="brand-mark" aria-hidden="true">DR</span>
+      <span>Daily Routine</span>
+    </a>
+    <span class="topbar-note">Small steps, steady progress</span>
+  </header>
+
+  <main class="page">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL DASHBOARD</p>
+        <h1>Make today count<span>.</span></h1>
+        <p class="welcome-copy">Plan your day, keep a healthy routine, and see your progress add up.</p>
+      </div>
+      <div class="today-chip"><span class="today-dot"></span><span id="today-label"></span></div>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <div class="dashboard">
+      <div class="main-column">
+        <section class="card profile-card" aria-labelledby="profile-title">
+          <div class="section-heading">
+            <div class="heading-icon orange-icon" aria-hidden="true">✦</div>
+            <div>
+              <p class="eyebrow">YOUR WELLNESS</p>
+              <h2 id="profile-title">Personal profile</h2>
+            </div>
+          </div>
+          <form id="registration-form">
+            <div class="form-grid">
+              <label class="field field-wide">Full name
+                <input id="name" name="name" type="text" placeholder="e.g. Alex Morgan" maxlength="80" required>
+              </label>
+              <label class="field">Date of birth
+                <input id="dob" name="dob" type="date" required>
+              </label>
+              <label class="field">Weight <span class="unit">(kg)</span>
+                <input id="weight" name="weight" type="number" min="1" max="500" step="0.1" placeholder="68.5" required>
+              </label>
+              <label class="field">Height <span class="unit">(cm)</span>
+                <input id="height" name="height" type="number" min="50" max="300" step="0.1" placeholder="172" required>
+              </label>
+            </div>
+            <div id="wellness-results" class="wellness-results" hidden>
+              <div class="result-tile"><span class="result-label">AGE</span><strong id="age-result">—</strong><span>years</span></div>
+              <div class="result-tile"><span class="result-label">BODY MASS INDEX</span><strong id="bmi-result">—</strong><span id="bmi-status">—</span></div>
+            </div>
+            <div class="form-footer">
+              <p class="helper-text">Your wellness details stay on this device.</p>
+              <button class="button button-dark" type="submit">Save profile <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card routine-card" aria-labelledby="routine-title">
+          <div class="section-heading">
+            <div class="heading-icon blue-icon" aria-hidden="true">◷</div>
+            <div>
+              <p class="eyebrow">BUILD YOUR DAY</p>
+              <h2 id="routine-title">Add a routine</h2>
+            </div>
+          </div>
+          <form id="routine-form">
+            <div class="form-grid routine-grid">
+              <label class="field">Date
+                <input id="routine-date" name="date" type="date" required>
+              </label>
+              <label class="field">From
+                <input id="from-time" name="fromTime" type="time" required>
+              </label>
+              <label class="field">To
+                <input id="to-time" name="toTime" type="time" required>
+              </label>
+              <label class="field field-wide">Activity
+                <input id="activity" name="activity" type="text" placeholder="e.g. Morning walk, focused work" maxlength="120" required>
+              </label>
+            </div>
+            <div class="routine-submit">
+              <p class="duration-preview">Duration <strong id="hours-preview">—</strong></p>
+              <button class="button button-orange" type="submit">Add to my day <span aria-hidden="true">+</span></button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card calendar-card" aria-labelledby="calendar-title">
+          <div class="section-heading calendar-heading">
+            <div class="heading-icon orange-icon" aria-hidden="true">▦</div>
+            <div>
+              <p class="eyebrow">YOUR CONSISTENCY</p>
+              <h2 id="calendar-title">Routine calendar</h2>
+            </div>
+            <div class="calendar-controls">
+              <button id="prev-month" class="icon-button" type="button" aria-label="Previous month">‹</button>
+              <span id="month-label" aria-live="polite"></span>
+              <button id="next-month" class="icon-button" type="button" aria-label="Next month">›</button>
+            </div>
+          </div>
+          <div class="calendar-legend"><span class="legend-dot"></span> Routine saved</div>
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+          <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="Monthly routine calendar"></div>
+          <div class="day-details">
+            <div class="day-details-heading">
+              <div><p class="eyebrow">DAY DETAILS</p><h3 id="selected-date-label">Select a day</h3></div>
+              <span id="day-count" class="day-count"></span>
+            </div>
+            <div id="day-routines" class="day-routines">
+              <p class="empty-state">Choose a date on the calendar to see your routine.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side-column">
+        <section class="card progress-card">
+          <div class="progress-top">
+            <div class="heading-icon orange-icon" aria-hidden="true">↗</div>
+            <span class="progress-tag">KEEP IT UP</span>
+          </div>
+          <p class="eyebrow">YOUR ACTIVITY</p>
+          <h2 id="routine-count">0</h2>
+          <p class="progress-caption">routines logged</p>
+          <div class="progress-rule"></div>
+          <p class="progress-foot">Every routine is a step toward a more intentional day.</p>
+        </section>
+        <section id="weekly-card" class="card weekly-card" hidden>
+          <div class="weekly-symbol" aria-hidden="true">↻</div>
+          <p class="eyebrow">WEEKLY CHECK-IN</p>
+          <h2>Time for an update?</h2>
+          <p class="weekly-copy">Keep your wellness profile current with this week's measurements.</p>
+          <form id="weekly-form">
+            <label class="field">Weight <span class="unit">(kg)</span>
+              <input id="weekly-weight" type="number" min="1" max="500" step="0.1" required>
+            </label>
+            <label class="field">Height <span class="unit">(cm)</span>
+              <input id="weekly-height" type="number" min="50" max="300" step="0.1" required>
+            </label>
+            <button class="button button-orange button-full" type="submit">Save weekly update</button>
+          </form>
+        </section>
+        <section class="tip-card">
+          <span class="tip-spark" aria-hidden="true">✦</span>
+          <p class="eyebrow">A GENTLE REMINDER</p>
+          <p>Progress isn't about perfect days. It's about showing up again.</p>
+        </section>
+      </aside>
+    </div>
+    <footer class="footer">A little structure for a better everyday.</footer>
+  </main>
+</body>
+</html>
